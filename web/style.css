@@ -214,6 +214,141 @@ tbody tr:hover td {
   display: none;
 }
 
+/* stats: books per year and a few numbers, open and closed by its command line */
+.panel {
+  margin: -8px 0 36px;
+}
+.panel summary {
+  display: flex;
+  gap: 8px;
+  width: fit-content;
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.panel summary::-webkit-details-marker {
+  display: none;
+}
+.panel summary:hover {
+  color: var(--bright);
+}
+.hint::before {
+  content: '[ hide ]';
+  margin-left: 8px;
+  color: #4a4a4a;
+}
+.panel:not([open]) .hint::before {
+  content: '[ show ]';
+}
+.plot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 32px 72px;
+  margin-top: 16px;
+}
+.chart {
+  flex: 0 1 440px;
+  min-width: 0;
+  margin: 0;
+}
+.chart figcaption {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+.chart ol {
+  display: flex;
+  align-items: flex-end;
+  height: 150px;
+  margin: 0 0 30px;
+  padding: 22px 0 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+.chart li {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 56px;
+  height: 100%;
+  outline: none;
+}
+.chart .bar {
+  position: relative;
+  width: min(22px, 60%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+.chart .v {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  font-size: 13px;
+}
+.chart .y {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--muted);
+  font-size: 13px;
+}
+.chart li:hover .bar,
+.chart li:focus-visible .bar {
+  background: #6ee7a0;
+}
+.chart li:hover .y,
+.chart li:focus-visible .y {
+  color: var(--bright);
+}
+.tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: #141414;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.chart li:hover .tip,
+.chart li:focus .tip {
+  display: block;
+}
+/* keep the edge tips inside the page */
+.chart li:first-child .tip {
+  left: 0;
+  transform: none;
+}
+.chart li:last-child .tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+.more {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 20px;
+  margin: 0 0 30px;
+  color: var(--muted);
+}
+.more dd {
+  margin: 0;
+  color: var(--text);
+}
+.more b {
+  color: var(--bright);
+  font-weight: 400;
+}
+
 .view {
   display: flex;
   flex-wrap: wrap;
@@ -310,6 +445,16 @@ tr.head button:hover .mark {
   h1 {
     font-size: 18px;
     line-height: 26px;
+  }
+  .panel {
+    margin: -8px 0 20px;
+  }
+  .chart {
+    flex-basis: 100%;
+  }
+  .chart .v,
+  .chart .y {
+    font-size: 12px;
   }
   footer {
     margin-top: 24px;

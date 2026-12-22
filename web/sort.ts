@@ -18,7 +18,7 @@ export const numeric: ReadonlySet<Column> = new Set([
   'rating',
 ]);
 
-const collator = new Intl.Collator(['en', 'ja'], {
+export const collator = new Intl.Collator(['en', 'ja'], {
   numeric: true,
   sensitivity: 'base',
 });

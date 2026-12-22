@@ -92,6 +92,10 @@ for (const body of years) {
   });
 }
 
+// stats start closed on phones, where the list matters more
+const panel = document.querySelector<HTMLDetailsElement>('details.panel');
+if (panel && matchMedia('(max-width: 640px)').matches) panel.open = false;
+
 // without javascript every year stays open; with it only the newest one
 years.forEach((body, i) => setOpen(body, i === 0));
 view.hidden = !years.length;

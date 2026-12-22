@@ -1,6 +1,6 @@
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
-import { compare, numeric, type Column } from './sort.ts';
+import { compareBooks, numeric, type Column } from './sort.ts';
 
 const body = document.querySelector('tbody')!;
 const rows = [...body.querySelectorAll<HTMLTableRowElement>('tr[data-date]')];
@@ -11,9 +11,10 @@ let by: Column = 'date';
 let down = true;
 
 function sort() {
-  // from the file order each time, so equal values keep their order
+  const keys = (row: HTMLTableRowElement) =>
+    row.dataset as Record<Column, string>;
   const sorted = rows.toSorted((a, b) =>
-    compare(a.dataset[by]!, b.dataset[by]!, by, down),
+    compareBooks(keys(a), keys(b), by, down),
   );
   body.append(...sorted);
   for (const button of buttons) {

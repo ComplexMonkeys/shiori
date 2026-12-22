@@ -1,6 +1,6 @@
 import { dateKey, parseBooks, type Book } from '../src/books.ts';
 import { isJapanese } from '../src/search.ts';
-import { compare, type Column } from './sort.ts';
+import { compareBooks, type Column } from './sort.ts';
 
 const escape = (text: string) =>
   text.replace(
@@ -62,7 +62,7 @@ export function renderBooks(html: string, csv: string, year: number) {
   const books = parseBooks(csv);
   const keys = new Map(books.map((book) => [book, sortKeys(book)]));
   const sorted = [...books].sort((a, b) =>
-    compare(keys.get(a)!.date, keys.get(b)!.date, 'date', true),
+    compareBooks(keys.get(a)!, keys.get(b)!, 'date', true),
   );
   const pages = books.reduce((sum, book) => sum + (book.pages ?? 0), 0);
   const recent = books.filter((book) =>

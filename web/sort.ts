@@ -31,3 +31,13 @@ export function compare(a: string, b: string, column: Column, down: boolean) {
     : collator.compare(a, b);
   return down ? -order : order;
 }
+
+// equal values fall back to the title, a to z
+export const compareBooks = (
+  a: Record<Column, string>,
+  b: Record<Column, string>,
+  column: Column,
+  down: boolean,
+) =>
+  compare(a[column], b[column], column, down) ||
+  collator.compare(a.title, b.title);

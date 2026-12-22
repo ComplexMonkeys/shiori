@@ -3,6 +3,10 @@ name: deploy
 on:
   push:
     branches: [main]
+    # the readme and its screenshots are not part of the page
+    paths-ignore:
+      - README.md
+      - docs/**
   workflow_dispatch:
 
 permissions:

@@ -42,6 +42,7 @@ button {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 button:not(.on):hover {
   color: var(--bright);
@@ -49,10 +50,10 @@ button:not(.on):hover {
 .on {
   color: var(--accent);
 }
-.on::after {
+[data-sort].on::after {
   content: ' ▼';
 }
-.on.up::after {
+[data-sort].on.up::after {
   content: ' ▲';
 }
 .accent {
@@ -213,6 +214,77 @@ tbody tr:hover td {
   display: none;
 }
 
+.view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+.view[hidden],
+.view.flat .open {
+  display: none;
+}
+.view .open {
+  display: flex;
+  gap: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+/* a year: one header row, its books hidden while closed */
+tbody.closed tr[data-date] {
+  display: none;
+}
+tr.head th {
+  padding: 22px 0 8px;
+  border-bottom: 1px solid transparent;
+}
+tbody.year:first-of-type tr.head th {
+  padding-top: 14px;
+}
+tbody.year:not(.closed) tr.head th {
+  border-bottom-color: var(--line);
+}
+tr.head button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  color: var(--bright);
+  text-align: left;
+}
+tr.head button:hover {
+  color: var(--accent);
+}
+.mark {
+  width: 1ch;
+  color: var(--muted);
+}
+.mark::before {
+  content: '−';
+}
+.closed .mark::before {
+  content: '+';
+}
+tbody.year:not(.closed) .mark,
+tr.head button:hover .mark {
+  color: var(--accent);
+}
+.rule {
+  flex: 1;
+  border-bottom: 1px dashed #2a2a2a;
+  transform: translateY(-4px);
+}
+.count {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.count b {
+  color: var(--text);
+  font-weight: 400;
+}
+
 @media (pointer: coarse) {
   .touch {
     display: inline;
@@ -288,6 +360,13 @@ tbody tr:hover td {
   }
   tbody tr:hover td {
     background: none;
+  }
+  tr.head {
+    padding: 0;
+    border: 0;
+  }
+  tr.head th {
+    grid-column: 1 / -1;
   }
 }
 

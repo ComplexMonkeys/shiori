@@ -47,6 +47,14 @@
         <button type="button" data-sort="pages">pages</button>
         <button type="button" data-sort="rating">rating</button>
       </div>
+      <div class="view" hidden>
+        <button type="button" data-view="year" class="on">by year</button>
+        <button type="button" data-view="all">all</button>
+        <span class="open">
+          <button type="button" data-open="true">open all</button>
+          <button type="button" data-open="false">close all</button>
+        </span>
+      </div>
       <table>
         <thead>
           <tr>
@@ -68,9 +76,7 @@
             </th>
           </tr>
         </thead>
-        <tbody>
-          <!-- books -->
-        </tbody>
+        <!-- books -->
       </table>
       <a href="../">cd ../</a>
     </main>

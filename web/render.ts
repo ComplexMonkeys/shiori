@@ -58,6 +58,26 @@ function row(book: Book) {
 </tr>`;
 }
 
+const count = (n: number, one: string, many: string) =>
+  `<b>${n.toLocaleString('en')}</b> ${n === 1 ? one : many}`;
+
+export const yearOf = (date: string) => date.slice(0, 4) || 'no date';
+
+// one tbody per year, opened and closed by its header row
+function group(year: string, books: Book[]) {
+  const pages = books.reduce((sum, book) => sum + (book.pages ?? 0), 0);
+  const counts = [
+    count(books.length, 'book', 'books'),
+    pages && count(pages, 'page', 'pages'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return `<tbody class="year" data-year="${year}">
+<tr class="head"><th colspan="8"><button type="button" aria-expanded="true"><span class="mark"></span><span class="y">${year}</span><span class="rule"></span><span class="count">${counts}</span></button></th></tr>
+${books.map(row).join('\n')}
+</tbody>`;
+}
+
 export function renderBooks(html: string, csv: string, year: number) {
   const books = parseBooks(csv);
   const keys = new Map(books.map((book) => [book, sortKeys(book)]));
@@ -68,10 +88,11 @@ export function renderBooks(html: string, csv: string, year: number) {
   const recent = books.filter((book) =>
     book.date.startsWith(String(year)),
   ).length;
-  const stats = `<b>${books.length}</b> ${books.length === 1 ? 'book' : 'books'} · <b>${pages.toLocaleString('en')}</b> pages · <b data-this-year>${recent}</b> this year`;
+  const stats = `${count(books.length, 'book', 'books')} · ${count(pages, 'page', 'pages')} · <b data-this-year>${recent}</b> this year`;
+  const years = Map.groupBy(sorted, (book) => yearOf(book.date));
   const rows = sorted.length
-    ? sorted.map(row).join('\n')
-    : '<tr><td class="empty" colspan="8">no books yet</td></tr>';
+    ? [...years].map(([year, list]) => group(year, list)).join('\n')
+    : '<tbody><tr><td class="empty" colspan="8">no books yet</td></tr></tbody>';
   return html
     .replace('<!-- stats -->', () => stats)
     .replace('<!-- books -->', () => rows);

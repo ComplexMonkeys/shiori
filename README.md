@@ -1,8 +1,17 @@
 # shiori
 
-_Shiori_ (栞, Japanese for "bookmark") is a list of the books you have read. A command line tool looks books up and adds them to a csv file, and a small static page shows that file as a sortable table.
+_Shiori_ (栞, Japanese for "bookmark") is a list of the books you have read. A command line tool looks books up and adds them to a csv file, and a small static page shows that file as a sortable list, grouped by year.
 
-## Command line
+## Page
+
+<img src="docs/page.png" width="800" alt="the shiori page: 栞 glyph, the heading every book i have finished, a stats line and the books grouped by year, 2026 open with date, title, author, year, pages, a rating bar and comment, 2025 and the undated books closed with their book and page counts">
+
+- **lean:** the books are written into the html at build time, so the page makes no data requests and works without javascript
+- **years:** books are grouped by the year they were read, newest open and the rest closed with their book and page counts. `open all` and `close all` do what they say, `all` shows one list instead
+- **sorting:** click any column header, click again to reverse, by year it sorts within each year. Numbers start highest first, titles sort like a library, so _The Hobbit_ goes under H, equal values go by title and empty fields always go last
+- **this year:** counted in the browser, so the stats line stays right without a rebuild
+- **japanese:** titles and names in Japanese are marked as Japanese, so kanji show in Japanese glyph forms, not Chinese ones
+- **phone:** narrow screens get stacked rows and a row of sort buttons
 
 Needs Node 24 or newer.
 
@@ -10,38 +19,9 @@ Needs Node 24 or newer.
 git clone https://github.com/ComplexMonkeys/shiori.git
 cd shiori
 npm install
-npm link    # makes the shiori command
-```
-
-```sh
-shiori add this is going to hurt   # search, pick, then date, rating and comment
-shiori add 978-4-06-275857-4       # an isbn finds that exact edition
-shiori batch titles.txt            # one title per line, only picks each book
-```
-
-<img src="docs/add.png" width="800" alt="shiori add: Open Library results for This Is Going to Hurt, the pick, the title fixed, then date, rating and comment, and the line added to books.csv">
-
-<img src="docs/japanese.png" width="800" alt="shiori add with a Japanese title: editions of 十角館の殺人 from the National Diet Library, each with its date and paperback line">
-
-- **file:** `books.csv` in the current folder, or set `SHIORI_FILE`, or use `--file`
-- **search:** titles in Japanese and isbns starting 978-4 go to the [National Diet Library](https://ndlsearch.ndl.go.jp/), everything else to [Open Library](https://openlibrary.org/). The pick list can also search the other one, search again or take the book by hand
-- **after picking:** pick an edition for its exact pages and isbn, fix the title or author, then the date read (enter for today, `-` for none), a rating and a comment
-- **batch:** no questions after the pick, the date, rating and comment stay empty
-
-## Page
-
-```sh
 SHIORI_FILE=~/books.csv npm run build   # static page in dist/
 SHIORI_FILE=~/books.csv npm run dev     # reloads when the file changes
 ```
-
-<img src="docs/page.png" width="800" alt="the shiori page: 栞 glyph, the heading every book i have finished, a stats line and the table of books with date, title, author, year, pages, a rating bar and comment">
-
-- **lean:** the books are written into the html at build time, so the page makes no data requests and works without javascript
-- **sorting:** click any column header, click again to reverse. Numbers start highest first, titles sort like a library, so _The Hobbit_ goes under H, and empty fields always go last
-- **this year:** counted in the browser, so the stats line stays right without a rebuild
-- **japanese:** titles and names in Japanese are marked as Japanese, so kanji show in Japanese glyph forms, not Chinese ones
-- **phone:** narrow screens get stacked rows and a row of sort buttons
 
 ## books.csv
 
@@ -60,6 +40,26 @@ date,rating,title,author,year,pages,isbn,source,comment
 - **source:** where the data came from, Open Library or the National Diet Library, empty when entered by hand
 
 Spreadsheets turn `2025/11/02` and `2025` into dates and numbers, so edit the file as text or import those columns as text.
+
+## Command line
+
+In the cloned folder, after `npm install`:
+
+```sh
+npm link                           # makes the shiori command
+shiori add this is going to hurt   # search, pick, then date, rating and comment
+shiori add 978-4-06-275857-4       # an isbn finds that exact edition
+shiori batch titles.txt            # one title per line, only picks each book
+```
+
+<img src="docs/add.png" width="800" alt="shiori add: Open Library results for This Is Going to Hurt, the pick, the title fixed, then date, rating and comment, and the line added to books.csv">
+
+<img src="docs/japanese.png" width="800" alt="shiori add with a Japanese title: editions of 十角館の殺人 from the National Diet Library, each with its date and paperback line">
+
+- **file:** `books.csv` in the current folder, or set `SHIORI_FILE`, or use `--file`
+- **search:** titles in Japanese and isbns starting 978-4 go to the [National Diet Library](https://ndlsearch.ndl.go.jp/), everything else to [Open Library](https://openlibrary.org/). The pick list can also search the other one, search again or take the book by hand
+- **after picking:** pick an edition for its exact pages and isbn, fix the title or author, then the date read (enter for today, `-` for none), a rating and a comment
+- **batch:** no questions after the pick, the date, rating and comment stay empty
 
 ## License
 

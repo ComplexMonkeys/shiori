@@ -99,6 +99,11 @@ export function dateKey(date: string) {
 export const normalizeIsbn = (isbn: string) =>
   isbn.replace(/[-\s]/g, '').toUpperCase();
 
+// halves allowed: 7.5
+export const isValidRating = (n: number) =>
+  n >= 1 && n <= 10 && Number.isInteger(n * 2);
+export const ratingRule = '1 to 10 in steps of 0.5';
+
 export function isValidIsbn(isbn: string) {
   const digits = normalizeIsbn(isbn);
   if (/^\d{9}[\dX]$/.test(digits)) {
@@ -142,7 +147,7 @@ export function parseBooks(text: string): Book[] {
     ) => {
       if (!value) return null;
       const n = Number(value);
-      if (/^-?\d+$/.test(value) && ok(n)) return n;
+      if (/^-?\d+(\.\d+)?$/.test(value) && ok(n)) return n;
       problem(`${name} must be ${rule}, found "${value}"`);
       return null;
     };
@@ -158,11 +163,21 @@ export function parseBooks(text: string): Book[] {
 
     return {
       date,
-      rating: number('rating', rating, (n) => n >= 1 && n <= 10, '1 to 10'),
+      rating: number('rating', rating, isValidRating, ratingRule),
       title,
       author,
-      year: number('year', year, (n) => n <= 9999, 'a year'),
-      pages: number('pages', pages, (n) => n > 0, 'a page count'),
+      year: number(
+        'year',
+        year,
+        (n) => Number.isInteger(n) && n <= 9999,
+        'a year',
+      ),
+      pages: number(
+        'pages',
+        pages,
+        (n) => Number.isInteger(n) && n > 0,
+        'a page count',
+      ),
       isbn: isbn && normalizeIsbn(isbn),
       source,
       comment,

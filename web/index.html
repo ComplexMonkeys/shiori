@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Every book I have finished" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>shiori</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://verkko.dev/favicon.svg"
+    />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="home" href="https://verkko.dev/"
+          ><b class="accent">~/</b>verkko.dev<span>/shiori</span></a
+        >
+        <nav>
+          <a href="https://verkko.dev/">verkko.dev</a>
+          <a href="https://github.com/ComplexMonkeys/shiori">source</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p><span class="accent">$</span> ./shiori books.csv</p>
+      <div class="banner">
+        <svg class="glyph" viewBox="0 0 15 14" role="img" aria-label="栞">
+          <path
+            d="M0 0h7v1h-7zM8 0h7v1h-7zM3 1h1v1h-1zM11 1h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM0 3h7v1h-7zM8 3h7v1h-7zM3 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM11 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM7 7h1v1h-1zM0 8h15v1h-15zM6 9h3v1h-3zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM2 12h2v1h-2zM7 12h1v1h-1zM11 12h2v1h-2zM0 13h2v1h-2zM7 13h1v1h-1zM13 13h2v1h-2z"
+          />
+        </svg>
+        <div>
+          <h1>every book i have finished</h1>
+          <p class="stats"><!-- stats --></p>
+        </div>
+      </div>
+      <div class="sort">
+        sort:
+        <button type="button" data-sort="date" class="on">date</button>
+        <button type="button" data-sort="title">title</button>
+        <button type="button" data-sort="author">author</button>
+        <button type="button" data-sort="year">year</button>
+        <button type="button" data-sort="pages">pages</button>
+        <button type="button" data-sort="rating">rating</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th aria-sort="descending">
+              <button type="button" data-sort="date" class="on">date</button>
+            </th>
+            <th><button type="button" data-sort="title">title</button></th>
+            <th><button type="button" data-sort="author">author</button></th>
+            <th class="num">
+              <button type="button" data-sort="year">year</button>
+            </th>
+            <th class="num">
+              <button type="button" data-sort="pages">pages</button>
+            </th>
+            <th><button type="button" data-sort="rating">rating</button></th>
+            <th class="meta"></th>
+            <th>
+              <button type="button" data-sort="comment">comment</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- books -->
+        </tbody>
+      </table>
+      <a href="../">cd ../</a>
+    </main>
+    <footer>
+      <div>
+        <p>
+          exit 0 · <span class="mouse">click a column to sort</span
+          ><span class="touch">tap a word to sort</span>
+        </p>
+        <p>book data: Open Library, NDL</p>
+      </div>
+    </footer>
+  </body>
+</html>

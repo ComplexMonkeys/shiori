@@ -7,8 +7,10 @@ import {
   bookLine,
   isValidDate,
   isValidIsbn,
+  isValidRating,
   normalizeIsbn,
   parseBooks,
+  ratingRule,
   type Book,
 } from './books.ts';
 import {
@@ -86,7 +88,8 @@ const askNumber = async (
   const shown = fallback === null ? '' : String(fallback);
   const answer = await askUntil(
     question + (shown ? ` [${shown}]: ` : ': '),
-    (a) => (!a || (/^\d+$/.test(a) && ok(Number(a))) ? undefined : rule),
+    (a) =>
+      !a || (/^\d+(\.\d+)?$/.test(a) && ok(Number(a))) ? undefined : rule,
     shown,
   );
   return answer ? Number(answer) : null;
@@ -112,10 +115,15 @@ async function byHand(title: string): Promise<Found> {
     year: await askNumber(
       'year first published',
       null,
-      (n) => n <= 9999,
+      (n) => Number.isInteger(n) && n <= 9999,
       'a year',
     ),
-    pages: await askNumber('pages', null, (n) => n > 0, 'a page count'),
+    pages: await askNumber(
+      'pages',
+      null,
+      (n) => Number.isInteger(n) && n > 0,
+      'a page count',
+    ),
     isbn: normalizeIsbn(
       await askUntil('isbn: ', (a) =>
         !a || isValidIsbn(a) ? undefined : 'not a valid isbn',
@@ -209,10 +217,15 @@ async function confirm(book: Found): Promise<Found> {
     year: await askNumber(
       'year first published',
       book.year,
-      (n) => n <= 9999,
+      (n) => Number.isInteger(n) && n <= 9999,
       'a year',
     ),
-    pages: await askNumber('pages', book.pages, (n) => n > 0, 'a page count'),
+    pages: await askNumber(
+      'pages',
+      book.pages,
+      (n) => Number.isInteger(n) && n > 0,
+      'a page count',
+    ),
   };
 }
 
@@ -274,10 +287,10 @@ async function add(file: string, query: string) {
     today(),
   );
   const rating = await askNumber(
-    'rating 1-10 (enter = none)',
+    'rating 1-10, halves allowed (enter = none)',
     null,
-    (n) => n >= 1 && n <= 10,
-    '1 to 10',
+    isValidRating,
+    ratingRule,
   );
   const comment = await ask('comment (enter = none): ');
   await save(

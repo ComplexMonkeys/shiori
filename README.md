@@ -4,9 +4,10 @@ _Shiori_ (栞, Japanese for "bookmark") is a list of the books you have read. A 
 
 ## Page
 
-<img src="docs/page.png" width="800" alt="the shiori page: 栞 glyph, the heading every book i have finished, a stats line and the books grouped by year, 2026 open with date, title, author, year, pages, a rating bar and comment, 2025 and the undated books closed with their book and page counts">
+<img src="docs/page.png" width="800" alt="the shiori page: 栞 glyph, the heading every book i have finished, a stats line, a column chart of books per year from 2020 to 2026 beside average length, average rating, books in Japanese and the most read author, then the books grouped by year, each year a row with its book and page counts, 2022 open with title, author, year, pages and a rating bar">
 
 - **lean:** the books are written into the html at build time, so the page makes no data requests and works without javascript
+- **stats:** books per year as a column chart, hover or tap a year for its books and pages, beside the average length and rating, the books in Japanese and the most read author. Open on desktop, closed to one line on phones
 - **years:** books are grouped by the year they were read, newest open and the rest closed with their book and page counts. `open all` and `close all` do what they say, `all` shows one list instead
 - **sorting:** click any column header, click again to reverse, by year it sorts within each year. Numbers start highest first, titles sort like a library, so _The Hobbit_ goes under H, equal values go by title and empty fields always go last
 - **this year:** counted in the browser, so the stats line stays right without a rebuild

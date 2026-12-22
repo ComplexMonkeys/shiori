@@ -1,0 +1,30 @@
+{
+  "name": "shiori",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A list of the books you have read: a cli to add them, a page to show them",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "shiori": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
